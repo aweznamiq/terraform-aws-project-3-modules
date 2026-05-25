@@ -1,0 +1,45 @@
+## Terraform Module Learnings
+
+- Modules improve Terraform reusability
+- Root modules orchestrate infrastructure composition
+- Outputs expose reusable values
+- Variables improve module flexibility
+- Modular Terraform mirrors real-world DevOps practices
+
+## Subnets Module Learnings
+
+- Modules can manage multiple related AWS resources
+- Public and private subnets should be separated clearly
+- Outputs make it easy to reuse subnet IDs in other modules
+- Terraform modules improve code organization and reuse
+
+## Security Groups Module Learnings
+
+- Security groups enforce layered access control
+- Modules can contain multiple related resources
+- Security groups can reference each other inside the same module
+- ALB should be public, backend EC2 should be private, and RDS should only accept trusted backend traffic
+
+## EC2 Module Learnings
+
+- Terraform modules can encapsulate compute resources cleanly
+- User data can bootstrap server configuration automatically
+- Private EC2 instances should remain without public IP addresses
+- Session Manager provides secure administration without SSH
+- Passing subnet and security group IDs into a module improves reuse
+
+## Internet Gateway and ALB Learnings
+
+- Internet-facing ALBs require a VPC with an attached Internet Gateway
+- Public route tables must route `0.0.0.0/0` traffic to the Internet Gateway
+- Public subnets are required for internet-facing load balancers
+- Terraform modules improve separation of networking and application layers
+- ALBs provide secure public access to private backend infrastructure
+
+## RDS Module Learnings
+
+- RDS modules encapsulate managed database infrastructure cleanly
+- DB subnet groups should span private subnets across multiple Availability Zones
+- Security groups should restrict database access to trusted backend resources only
+- Modular Terraform design improves scalability and maintainability
+- Private databases strengthen application security architecture

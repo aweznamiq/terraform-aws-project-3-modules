@@ -1,0 +1,6 @@
+aws_region    = "us-east-1"
+project_name  = "proj3"
+instance_type = "t2.micro"
+
+db_username = "adminuser"
+db_password = "ChangeMe12345!"
